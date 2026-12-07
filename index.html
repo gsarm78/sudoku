@@ -97,7 +97,7 @@
       height: 100dvh;
       max-width: 500px;
       margin: 0 auto;
-      padding-top: max(10px, env(safe-area-inset-top));
+      padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
       padding-bottom: max(12px, env(safe-area-inset-bottom));
       padding-left: max(12px, env(safe-area-inset-left));
       padding-right: max(12px, env(safe-area-inset-right));
@@ -281,7 +281,7 @@
     /* Board Container */
     .board-wrap {
       position: relative;
-      width: min(calc(100vw - 24px), calc(100dvh - 300px), 440px);
+      width: min(calc(100vw - 24px), calc(100dvh - 320px), 440px);
       aspect-ratio: 1 / 1;
       background: var(--surface);
       border-radius: 10px;
@@ -911,6 +911,62 @@
     .app-footer strong {
       font-weight: 700;
       color: var(--text);
+    }
+
+    @media (orientation: landscape) {
+      .app {
+        max-width: 960px;
+        display: grid;
+        grid-template-columns: auto minmax(250px, 340px);
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+          "board header"
+          "board status"
+          "board controls"
+          "board footer";
+        align-items: center;
+        justify-content: center;
+        column-gap: 20px;
+        row-gap: 8px;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+      }
+
+      .header {
+        grid-area: header;
+      }
+
+      .status-bar {
+        grid-area: status;
+      }
+
+      .board-wrap {
+        grid-area: board;
+        width: min(
+          calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px),
+          calc(56vw - 24px),
+          560px
+        );
+      }
+
+      .controls {
+        grid-area: controls;
+        align-self: stretch;
+        justify-content: center;
+      }
+
+      .numpad {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .num-btn {
+        padding: 6px 0 4px;
+      }
+
+      .app-footer {
+        grid-area: footer;
+      }
     }
   </style>
 </head>
