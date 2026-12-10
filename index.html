@@ -915,25 +915,41 @@
 
     @media (orientation: landscape) {
       .app {
-        max-width: 960px;
+        max-width: 980px;
         display: grid;
-        grid-template-columns: auto minmax(250px, 340px);
+        grid-template-columns: auto minmax(270px, 340px);
         grid-template-rows: auto auto 1fr auto;
         grid-template-areas:
           "board header"
           "board status"
           "board controls"
-          "board footer";
+          "footer footer";
         align-items: center;
         justify-content: center;
-        column-gap: 20px;
-        row-gap: 8px;
-        padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
-        padding-bottom: max(10px, env(safe-area-inset-bottom));
+        column-gap: 24px;
+        row-gap: 6px;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
       }
 
       .header {
         grid-area: header;
+        padding: 0;
+      }
+
+      .brand h1 {
+        font-size: 1.2rem;
+      }
+
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+
+      .icon-btn svg {
+        width: 18px;
+        height: 18px;
       }
 
       .status-bar {
@@ -943,16 +959,40 @@
       .board-wrap {
         grid-area: board;
         width: min(
-          calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px),
+          calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 44px),
           calc(56vw - 24px),
           560px
         );
+      }
+
+      .cell {
+        font-size: clamp(1.1rem, 4.2dvh, 1.8rem);
+      }
+
+      .note-digit {
+        font-size: clamp(0.46rem, 1.45dvh, 0.72rem);
       }
 
       .controls {
         grid-area: controls;
         align-self: stretch;
         justify-content: center;
+        gap: 8px;
+      }
+
+      .action-row {
+        gap: 6px;
+      }
+
+      .action-btn {
+        padding: 7px 4px;
+        border-radius: 10px;
+        font-size: 0.72rem;
+      }
+
+      .action-btn svg {
+        width: 18px;
+        height: 18px;
       }
 
       .numpad {
@@ -961,17 +1001,172 @@
       }
 
       .num-btn {
-        padding: 6px 0 4px;
+        padding: 7px 0 5px;
+        border-radius: 10px;
+      }
+
+      .num-digit {
+        font-size: clamp(1.1rem, 3.6dvh, 1.45rem);
       }
 
       .app-footer {
         grid-area: footer;
+        text-align: center;
+        padding-top: 2px;
+      }
+    }
+
+    /* Splash Screen */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(env(safe-area-inset-top, 0px) + 20px) 22px max(22px, env(safe-area-inset-bottom));
+      gap: 18px;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-lang {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      right: max(16px, env(safe-area-inset-right));
+    }
+
+    .splash-logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+
+    .splash-title {
+      margin: 0;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    .splash-sub {
+      margin: -10px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .splash-install {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border-thin);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .splash-install h3 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .splash-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .inline-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-thin);
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin: 0 2px;
+    }
+
+    .splash-start-btn {
+      width: 100%;
+      max-width: 360px;
+      padding: 13px 24px;
+      font-size: 1rem;
+    }
+
+    @media (orientation: landscape) {
+      .splash-screen {
+        gap: 10px;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+
+      .splash-logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+      }
+
+      .splash-title {
+        font-size: 1.5rem;
+      }
+
+      .splash-install {
+        max-width: 440px;
+        padding: 12px 14px;
       }
     }
   </style>
 </head>
 <body>
   <canvas id="confetti-canvas"></canvas>
+
+  <!-- Splash Screen -->
+  <div class="splash-screen" id="splash-screen" role="dialog" aria-modal="true" aria-label="Welcome">
+    <button class="icon-btn lang-btn splash-lang" id="btn-splash-lang" aria-label="Language">EN</button>
+    <svg class="splash-logo" viewBox="0 0 180 180" aria-hidden="true">
+      <rect width="180" height="180" rx="38" fill="#2563eb" />
+      <g stroke="#ffffff" stroke-opacity="0.38" stroke-width="3">
+        <line x1="70" y1="26" x2="70" y2="154" />
+        <line x1="110" y1="26" x2="110" y2="154" />
+        <line x1="26" y1="70" x2="154" y2="70" />
+        <line x1="26" y1="110" x2="154" y2="110" />
+      </g>
+      <rect x="26" y="26" width="128" height="128" rx="14" fill="none" stroke="#ffffff" stroke-width="6" />
+      <text x="50" y="58" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="28" fill="#ffffff">5</text>
+      <text x="90" y="100" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="28" fill="#ffffff">9</text>
+      <text x="130" y="142" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700" font-size="28" fill="#ffffff">3</text>
+    </svg>
+    <h1 class="splash-title" data-i18n="appTitle">Sudoku</h1>
+    <p class="splash-sub" data-i18n="splashSubtitle">Κλασικό παζλ λογικής • Εκτός σύνδεσης</p>
+    <div class="splash-install" id="splash-install" hidden></div>
+    <button class="primary-btn splash-start-btn" id="btn-splash-start" data-i18n="splashPlay">Συνέχεια στο Παιχνίδι</button>
+  </div>
 
   <main class="app">
     <header class="header">
@@ -1275,6 +1470,24 @@
           restartDesc: 'This will clear all your entries and notes and reset the timer for the current puzzle.',
           restartBtn: 'Restart',
           cancelBtn: 'Cancel',
+          splashSubtitle: 'Classic logic puzzle • Works 100% offline',
+          splashPlay: 'Play Game',
+          installIosHtml: `
+            <h3>Install on iPhone / iPad</h3>
+            <ol class="splash-steps">
+              <li>Tap the <strong>Share</strong> button <span class="inline-icon">&#8593;</span> in Safari&rsquo;s toolbar.</li>
+              <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+              <li>Tap <strong>Add</strong> in the top-right corner to launch it like an app.</li>
+            </ol>
+          `,
+          installAndroidHtml: `
+            <h3>Install on Android</h3>
+            <ol class="splash-steps">
+              <li>Tap the browser menu <span class="inline-icon">&#8942;</span> in the top-right corner.</li>
+              <li>Select <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+              <li>Confirm to add Sudoku to your home screen.</li>
+            </ol>
+          `,
           helpHtml: `
             <div class="help-section">
               <h4>Goal &amp; Rules</h4>
@@ -1343,6 +1556,24 @@
           restartDesc: 'Θα διαγραφούν όλοι οι αριθμοί και οι σημειώσεις σου και ο χρόνος θα μηδενιστεί για το τρέχον παζλ.',
           restartBtn: 'Επανεκκίνηση',
           cancelBtn: 'Άκυρο',
+          splashSubtitle: 'Κλασικό παζλ λογικής • Λειτουργεί 100% εκτός σύνδεσης',
+          splashPlay: 'Συνέχεια στο Παιχνίδι',
+          installIosHtml: `
+            <h3>Εγκατάσταση σε iPhone / iPad</h3>
+            <ol class="splash-steps">
+              <li>Πάτησε το εικονίδιο <strong>Κοινοποίησης (Share)</strong> <span class="inline-icon">&#8593;</span> στη γραμμή του Safari.</li>
+              <li>Κύλισε προς τα κάτω και επίλεξε <strong>Προσθήκη στην οθόνη Αφετηρίας</strong>.</li>
+              <li>Πάτησε <strong>Προσθήκη</strong> επάνω δεξιά για να το ανοίγεις σαν εφαρμογή.</li>
+            </ol>
+          `,
+          installAndroidHtml: `
+            <h3>Εγκατάσταση σε Android</h3>
+            <ol class="splash-steps">
+              <li>Πάτησε το μενού του browser <span class="inline-icon">&#8942;</span> επάνω δεξιά.</li>
+              <li>Επίλεξε <strong>Εγκατάσταση εφαρμογής</strong> ή <strong>Προσθήκη στην αρχική οθόνη</strong>.</li>
+              <li>Επιβεβαίωσε για να προστεθεί το Sudoku στην αρχική σου οθόνη.</li>
+            </ol>
+          `,
           helpHtml: `
             <div class="help-section">
               <h4>Στόχος &amp; Κανόνες</h4>
@@ -1588,13 +1819,45 @@
       let timerInterval = null;
       let lastPopCell = -1;
       let activeStatsTab = 'easy';
+      let splashVisible = true;
+
+      function detectMobileOS() {
+        const ua = navigator.userAgent || '';
+        if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+          return 'ios';
+        }
+        if (/Android/i.test(ua)) {
+          return 'android';
+        }
+        return 'other';
+      }
+
+      function isStandaloneMode() {
+        return window.navigator.standalone === true ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      }
+
+      function renderSplash() {
+        const installEl = document.getElementById('splash-install');
+        const os = detectMobileOS();
+        if (!isStandaloneMode() && os === 'ios') {
+          installEl.innerHTML = t('installIosHtml');
+          installEl.hidden = false;
+        } else if (!isStandaloneMode() && os === 'android') {
+          installEl.innerHTML = t('installAndroidHtml');
+          installEl.hidden = false;
+        } else {
+          installEl.hidden = true;
+        }
+        document.getElementById('btn-splash-lang').textContent = t('langToggleBtn');
+      }
 
       function loadLang() {
         try {
           const saved = localStorage.getItem(STORAGE_LANG);
           if (saved === 'en' || saved === 'el') return saved;
         } catch {}
-        return (navigator.language || '').toLowerCase().startsWith('el') ? 'el' : 'en';
+        return 'el';
       }
 
       function t(key, vars = {}) {
@@ -1626,6 +1889,7 @@
           btn.classList.toggle('active', btn.dataset.lang === lang);
         });
         updateNotesButton();
+        renderSplash();
         renderAll();
         renderStatsModal();
       }
@@ -1770,7 +2034,7 @@
       function startTimer() {
         clearInterval(timerInterval);
         timerInterval = setInterval(() => {
-          if (game && !game.paused && !game.won && !document.hidden) {
+          if (game && !game.paused && !game.won && !document.hidden && !splashVisible) {
             game.elapsed++;
             timerDisplayEl.textContent = formatTime(game.elapsed);
             if (game.elapsed % 5 === 0) saveGame();
@@ -2184,6 +2448,15 @@
       }
 
       // --- Event Listeners ---
+      document.getElementById('btn-splash-start').addEventListener('click', () => {
+        splashVisible = false;
+        document.getElementById('splash-screen').classList.add('hidden');
+      });
+
+      document.getElementById('btn-splash-lang').addEventListener('click', () => {
+        setLanguage(lang === 'en' ? 'el' : 'en');
+      });
+
       document.getElementById('btn-lang').addEventListener('click', () => {
         setLanguage(lang === 'en' ? 'el' : 'en');
       });
